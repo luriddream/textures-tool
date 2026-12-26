@@ -1,6 +1,6 @@
 ---
 import { Font } from "astro:assets";
-import TexturesTool from "../TexturesTool.vue";
+import TexturesTool from "../../src/TexturesTool.vue";
 ---
 
 <html lang="en">
@@ -20,7 +20,7 @@ import TexturesTool from "../TexturesTool.vue";
 </html>
 
 <style lang="scss" is:global>
-    @use "../styles/var";
+    @use "../../src/styles/var";
 
     .tool {
         border: 1px solid var.$color-gray-light;

@@ -8,7 +8,7 @@ const { disabled = false } = defineProps<{
 
 <template>
   <button class="icon-button" :title="title" :disabled="disabled">
-    <img :src="`/tools-icons/${icon}.svg`" />
+    <img :src="`/icons/${icon}.svg`" />
   </button>
 </template>
 

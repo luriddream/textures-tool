@@ -4,7 +4,9 @@ import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  trailingSlash: "never",
+  srcDir: "./astro",
+  publicDir: "./src/assets",
+  prerenderConflictBehavior: "error",
   integrations: [vue()],
   fonts: [
     {
@@ -17,9 +19,4 @@ export default defineConfig({
       subsets: ["latin"],
     },
   ],
-  prerenderConflictBehavior: "error",
-  build: {
-    assets: "_",
-    format: "file",
-  },
 });
