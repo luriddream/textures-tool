@@ -2,19 +2,17 @@
   "name": "luriddream-textures-tool",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "style": "bun check && bun fmt && bun lint --fix",
-    "pre-commit": "bun run style"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pre-commit": "bun fmt && bun lint --fix"
   },
   "dependencies": {
-    "@astrojs/vue": "^7.1.7",
-    "astro": "^7.5.3",
+    "@vitejs/plugin-vue": "^6.1.2",
     "pinia": "^4.1.1",
     "pinia-plugin-persistedstate": "^4.7.1",
     "sass-embedded": "^2.3.0",
+    "vite": "^8.4.6",
     "vue": "^3.5.48"
   },
   "engines": {
