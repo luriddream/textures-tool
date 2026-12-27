@@ -2,6 +2,7 @@
 import { onMounted, ref, watch } from "vue";
 
 import { drawGridPattern } from "../../scripts/canvas/drawGridPattern";
+import { drawSelection } from "../../scripts/canvas/drawSelection";
 import { useStore } from "../../store";
 import Canvas from "./Canvas.vue";
 
@@ -14,18 +15,14 @@ image.onload = (): void => {
   canvas.value?.render();
 };
 
-const loadImage = async (): Promise<void> => {
-  const activeImage = store.images.find(
-    (image) => image.id === store.activeImageId,
-  );
-
-  image.src = activeImage ? activeImage.data : "";
+const loadActiveImage = async (): Promise<void> => {
+  image.src = store.activeImage ? store.activeImage.data : "";
 };
 
-onMounted(() => loadImage());
+onMounted(() => loadActiveImage());
 watch(
   () => store.activeImageId,
-  () => loadImage(),
+  () => loadActiveImage(),
 );
 
 // Rendering
@@ -33,13 +30,16 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
   drawGridPattern(ctx);
 
   if (image.src !== "") {
-    ctx.drawImage(image, 32, 32);
+    ctx.drawImage(image, 64, 64);
+  }
+
+  if (store.activeRip) {
+    drawSelection(ctx, store.activeRip.coordinates);
   }
 };
 
-watch(
-  () => store.inputPanelZoom,
-  () => canvas.value?.render(),
+watch([() => store.inputPanelZoom, () => store.activeRipId], () =>
+  canvas.value?.render(),
 );
 </script>
 

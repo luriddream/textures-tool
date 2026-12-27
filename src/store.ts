@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
 import { OutputTab } from "./enums/OutputTab";
 import { SettingsTab } from "./enums/SettingsTab";
@@ -21,6 +21,13 @@ export const useStore = defineStore(
 
     const images = ref<Image[]>([]);
     const rips = ref<Rip[]>([]);
+
+    const activeImage = computed(() =>
+      images.value.find((image) => image.id === activeImageId.value),
+    );
+    const activeRip = computed(() =>
+      rips.value.find((rip) => rip.id === activeRipId.value),
+    );
 
     const addImage = (image: Omit<Image, "id">): void => {
       const id = createId(images);
@@ -65,6 +72,12 @@ export const useStore = defineStore(
         name: `Rip ${id}`,
         height: 256,
         width: 256,
+        coordinates: [
+          [0, 0],
+          [150, 0],
+          [256, 300],
+          [0, 256],
+        ],
       });
       activeRipId.value = id;
     };
@@ -108,6 +121,10 @@ export const useStore = defineStore(
       addRip,
       removeRip,
       setActiveRip,
+
+      // Computed
+      activeImage,
+      activeRip,
     };
   },
   {

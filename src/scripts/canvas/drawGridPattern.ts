@@ -1,7 +1,7 @@
 import { createCanvas } from "./createCanvas";
 
 export const drawGridPattern = (ctx: CanvasRenderingContext2D): void => {
-  const cellSize = 64;
+  const cellSize = 32;
 
   const { canvas, ctx: internalCtx } = createCanvas();
 
