@@ -1,5 +1,5 @@
+import { createVirtualInput } from "../helpers/createVirtualInput";
 import { fileType, formatVer, openWith } from "../helpers/format";
-import { createVirtualInput } from "../helpers/virtualInput";
 import { useStore } from "../store";
 
 export const exportProject = (): void => {

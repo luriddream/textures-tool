@@ -47,7 +47,7 @@ const onScroll = (event: WheelEvent) => {
 
     <Empty v-if="store.images.length <= 0">Add image first.</Empty>
     <Empty v-else-if="store.rips.length <= 0">
-      Add first rip using <Key>+</Key> button on the left.
+      Add rip using <Key>+</Key> button on the left.
     </Empty>
     <div v-else class="output__body">
       <OutputCanvas />

@@ -27,16 +27,10 @@ const render = () => {
   // Resize camvas to container size
   resizeCanvas(container.value, canvas.value, ctx);
 
-  // Reset transform
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-
-  // Clear canvas
-  ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
-
   // Apply zoom
   ctx.scale(props.zoom, props.zoom);
 
-  // Draw everything
+  // Draw func
   props.draw(canvas.value, ctx);
 };
 

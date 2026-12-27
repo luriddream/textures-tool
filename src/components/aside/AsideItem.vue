@@ -22,7 +22,7 @@ defineProps<{
       <div class="aside-item__name">{{ name }}</div>
       <small>{{ width }} x {{ height }}</small>
     </div>
-    <IconButton icon="remove" title="Remove" @click="removeFunc" />
+    <IconButton icon="remove" title="Remove" @click.stop="removeFunc" />
   </div>
 </template>
 

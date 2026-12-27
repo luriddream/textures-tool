@@ -1,16 +1,6 @@
-import { createVirtualInput } from "../helpers/virtualInput";
+import { createVirtualInput } from "../helpers/createVirtualInput";
+import { acceptedTypes } from "../helpers/format";
 import { useStore } from "../store";
-
-const AcceptedTypes = [
-  "image/png",
-  "image/jpeg",
-  "image/webp",
-  "image/avif",
-  "image/gif",
-  "image/bmp",
-  "image/tiff",
-  "image/svg+xml",
-];
 
 export const addImage = (): void => {
   const handleFileUpload = (event: Event): void => {
@@ -24,7 +14,7 @@ export const addImage = (): void => {
   };
 
   const input = createVirtualInput(true);
-  input.accept = AcceptedTypes.join(",");
+  input.accept = acceptedTypes.join(",");
   input.onchange = handleFileUpload;
   input.click();
 };
@@ -38,8 +28,8 @@ export const fileDropped = (event: DragEvent): void => {
 };
 
 const processFile = (file: File): void => {
-  // File validation (TODO)
-  if (AcceptedTypes.findIndex((type) => type === file.type) === -1) {
+  // TODO: Better file validation
+  if (acceptedTypes.findIndex((type) => type === file.type) === -1) {
     window.alert(`${file.name} format is not supported!`);
     return;
   }
@@ -53,14 +43,10 @@ const processFile = (file: File): void => {
       const img = new Image();
 
       img.onload = (): void => {
-        const lastImage = store.images.findLast(() => true);
-
         store.addImage({
           name: file.name ?? "image",
           width: img.naturalWidth,
           height: img.naturalHeight,
-          x: 64,
-          y: (lastImage?.y ?? 0) + (lastImage?.height ?? 0) + 64,
           data,
         });
       };
