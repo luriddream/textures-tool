@@ -1,64 +1,54 @@
 <script lang="ts" setup>
 import { onMounted, onUnmounted, ref } from "vue";
 
+import { getCursorCoordinates } from "../../scripts/canvas/getCursorCoordinates";
 import { resizeCanvas } from "../../scripts/canvas/resizeCanvas";
+import { scaleCanvas } from "../../scripts/canvas/scaleCavas";
 
-const props = withDefaults(
-  defineProps<{
-    draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
-    zoom?: number;
-  }>(),
-  {
-    zoom: 1,
-  },
-);
+const { draw, zoom = 1 } = defineProps<{
+  draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
+  zoom?: number;
+}>();
 
 const container = ref<HTMLElement>();
 const canvas = ref<HTMLCanvasElement>();
-
-let ctx: CanvasRenderingContext2D | null = null;
-let observer: ResizeObserver;
+let ctx: CanvasRenderingContext2D | null;
 
 const render = () => {
   if (!container.value || !canvas.value || !ctx) {
     return;
   }
 
-  // Resize camvas to container size
   resizeCanvas(container.value, canvas.value, ctx);
+  scaleCanvas(ctx, zoom);
 
-  // Apply zoom
-  ctx.scale(props.zoom, props.zoom);
-
-  // Draw func
-  props.draw(canvas.value, ctx);
+  draw(canvas.value, ctx);
 };
 
+defineExpose({ render });
+const observer = new ResizeObserver(render);
+
 onMounted(() => {
-  if (!canvas.value) {
-    return;
-  }
-
-  ctx = canvas.value.getContext("2d");
-
-  if (!ctx) {
-    return;
-  }
-
-  observer = new ResizeObserver(render);
+  ctx = canvas.value?.getContext("2d") ?? null;
   observer.observe(container.value!);
 
   render();
 });
-
 onUnmounted(() => observer?.disconnect());
 
-defineExpose({ render });
+const onMouseDown = (event: MouseEvent) => {
+  if (!canvas.value) {
+    return;
+  }
+
+  const coordinates = getCursorCoordinates(canvas.value, event, zoom);
+  console.log("Mouse down: " + coordinates);
+};
 </script>
 
 <template>
   <div ref="container" class="canvas">
-    <canvas ref="canvas"></canvas>
+    <canvas ref="canvas" @mousedown="onMouseDown"></canvas>
   </div>
 </template>
 
@@ -72,10 +62,10 @@ defineExpose({ render });
   position: relative;
 
   canvas {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    max-width: 100%;
     image-rendering: crisp-edges;
     image-rendering: -moz-crisp-edges;
   }

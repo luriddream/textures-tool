@@ -6,8 +6,19 @@ const { title } = defineProps<{
 
 <template>
   <div class="logo">
-    <a href="https://luriddream.com">Lurid Dream's</a>
-    <h1>{{ title }}</h1>
+    <a href="https://luriddream.com" title="Show all tools">Lurid Dream's</a>
+    <div class="logo__container">
+      <h1>{{ title }}</h1>
+      <a
+        class="logo__ver"
+        href="https://github.com/luriddream/textures-tool/releases"
+        target="_blank"
+        rel="noopener nofollow"
+        title="Show chengelog"
+      >
+        DEV
+      </a>
+    </div>
   </div>
 </template>
 
@@ -28,8 +39,18 @@ const { title } = defineProps<{
     }
   }
 
-  h1 {
-    margin: 0;
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    h1 {
+      margin: 0;
+    }
+  }
+
+  &__ver {
+    margin-bottom: 0.3rem;
   }
 }
 </style>

@@ -1,3 +1,4 @@
+/** Resize canvas to container size */
 export const resizeCanvas = (
   container: HTMLElement,
   canvas: HTMLCanvasElement,
