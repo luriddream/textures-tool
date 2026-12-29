@@ -1,10 +1,9 @@
-/** Resize canvas to container size */
+/** Resize canvas to element size */
 export const resizeCanvas = (
-  container: HTMLElement,
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
 ): void => {
-  const { width, height } = container.getBoundingClientRect();
+  const { width, height } = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio ?? 1;
 
   canvas.width = Math.round(width * dpr);

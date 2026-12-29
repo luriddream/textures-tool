@@ -5,7 +5,7 @@ import { OutputTab } from "./enums/OutputTab";
 import { SettingsTab } from "./enums/SettingsTab";
 import { createId } from "./helpers/createId";
 import type { Image } from "./interfaces/Image";
-import type { Rip } from "./interfaces/Rip";
+import { Coordinate, type Rip } from "./interfaces/Rip";
 
 export const useStore = defineStore(
   "textures-tool",
@@ -15,6 +15,9 @@ export const useStore = defineStore(
 
     const activeOutputTab = ref<OutputTab>(OutputTab.Atlas);
     const activeSettingsTab = ref<SettingsTab>(SettingsTab.Atlas);
+
+    const inputPanelCenter = ref<Coordinate>([0, 0]);
+    const outputPanelCenter = ref<Coordinate>([0, 0]);
 
     const inputPanelZoom = ref<number>(1);
     const outputPanelZoom = ref<number>(1);
@@ -107,6 +110,8 @@ export const useStore = defineStore(
       activeSettingsTab,
 
       // Canvas options
+      inputPanelCenter,
+      outputPanelCenter,
       inputPanelZoom,
       outputPanelZoom,
 

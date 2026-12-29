@@ -21,11 +21,13 @@ export const drawGridPattern = (ctx: CanvasRenderingContext2D): void => {
     throw new Error("Cannot create canvas pattern.");
   }
 
+  const transform = ctx.getTransform();
+
   ctx.fillStyle = pattern;
   ctx.fillRect(
-    0,
-    0,
-    ctx.canvas.width / ctx.getTransform().a,
-    ctx.canvas.height / ctx.getTransform().d,
+    -transform.e / transform.a,
+    -transform.f / transform.d,
+    ctx.canvas.width / transform.a,
+    ctx.canvas.height / transform.d,
   );
 };

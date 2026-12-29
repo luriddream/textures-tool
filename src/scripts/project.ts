@@ -1,12 +1,14 @@
 import { createVirtualInput } from "../helpers/createVirtualInput";
-import { fileType, formatVer, openWith } from "../helpers/format";
+import { fileType, openWith } from "../helpers/format";
+import { formatVersion, toolVersion } from "../helpers/version";
 import { useStore } from "../store";
 
 export const exportProject = (): void => {
   const store = useStore();
   const json = JSON.stringify({
     openWith,
-    formatVer,
+    formatVersion,
+    toolVersion,
     state: store.$state,
   });
 

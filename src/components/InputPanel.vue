@@ -7,15 +7,10 @@ import Empty from "./ui/Empty.vue";
 import Key from "./ui/Key.vue";
 
 const store = useStore();
-
-const onScroll = (event: WheelEvent) => {
-  const zoom = store.inputPanelZoom * Math.exp(-event.deltaY * 0.001);
-  store.inputPanelZoom = Math.max(0.1, Math.min(5, zoom));
-};
 </script>
 
 <template>
-  <Panel @wheel="onScroll">
+  <Panel>
     <template #header>
       <span>Input</span>
       <Button>Fit View</Button>
@@ -31,6 +26,11 @@ const onScroll = (event: WheelEvent) => {
 
     <template #footer>
       <div>Zoom: {{ (store.inputPanelZoom * 100).toFixed(0) }}%</div>
+      <div>
+        Center:
+        {{ store.inputPanelCenter[0].toFixed(0) }},
+        {{ store.inputPanelCenter[1].toFixed(0) }}
+      </div>
     </template>
   </Panel>
 </template>

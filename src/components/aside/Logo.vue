@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { toolVersion } from "../../helpers/version";
+
 const { title } = defineProps<{
   title: string;
 }>();
@@ -16,7 +18,7 @@ const { title } = defineProps<{
         rel="noopener nofollow"
         title="Show chengelog"
       >
-        DEV
+        {{ toolVersion }}
       </a>
     </div>
   </div>

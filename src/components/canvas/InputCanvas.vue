@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch } from "vue";
+import { ref, watch } from "vue";
 
 import { drawGridPattern } from "../../scripts/canvas/drawGridPattern";
 import { drawSelection } from "../../scripts/canvas/drawSelection";
@@ -15,14 +15,12 @@ image.onload = (): void => {
   canvas.value?.render();
 };
 
-const loadActiveImage = async (): Promise<void> => {
-  image.src = store.activeImage ? store.activeImage.data : "";
-};
-
-onMounted(() => loadActiveImage());
 watch(
-  () => store.activeImageId,
-  () => loadActiveImage(),
+  () => store.activeImage,
+  (active) => {
+    image.src = active?.data ?? "";
+  },
+  { immediate: true },
 );
 
 // Rendering
@@ -38,11 +36,17 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
   }
 };
 
-watch([() => store.inputPanelZoom, () => store.activeRipId], () =>
-  canvas.value?.render(),
+watch(
+  () => store.activeRip,
+  () => canvas.value?.render(),
 );
 </script>
 
 <template>
-  <Canvas ref="canvas" :draw="draw" :zoom="store.inputPanelZoom" />
+  <Canvas
+    ref="canvas"
+    v-model:center="store.inputPanelCenter"
+    v-model:zoom="store.inputPanelZoom"
+    :draw="draw"
+  />
 </template>

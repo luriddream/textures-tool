@@ -1,26 +1,29 @@
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 
-import { getCursorCoordinates } from "../../scripts/canvas/getCursorCoordinates";
+import { useCanvasViewport } from "../../composables/useCanvasViewport";
+import type { Coordinate } from "../../interfaces/Rip";
 import { resizeCanvas } from "../../scripts/canvas/resizeCanvas";
-import { scaleCanvas } from "../../scripts/canvas/scaleCavas";
 
-const { draw, zoom = 1 } = defineProps<{
+const { draw } = defineProps<{
   draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
-  zoom?: number;
 }>();
 
-const container = ref<HTMLElement>();
+const center = defineModel<Coordinate>("center", { default: () => [0, 0] });
+const zoom = defineModel<number>("zoom", { default: 1 });
+
 const canvas = ref<HTMLCanvasElement>();
-let ctx: CanvasRenderingContext2D | null;
+const viewport = useCanvasViewport(center, zoom);
 
 const render = () => {
-  if (!container.value || !canvas.value || !ctx) {
-    return;
-  }
+  const ctx = canvas.value?.getContext("2d");
+  if (!canvas.value || !ctx) return;
 
-  resizeCanvas(container.value, canvas.value, ctx);
-  scaleCanvas(ctx, zoom);
+  resizeCanvas(canvas.value, ctx);
+
+  ctx.translate(canvas.value.clientWidth / 2, canvas.value.clientHeight / 2);
+  ctx.scale(zoom.value, zoom.value);
+  ctx.translate(-center.value[0], -center.value[1]);
 
   draw(canvas.value, ctx);
 };
@@ -28,27 +31,18 @@ const render = () => {
 defineExpose({ render });
 const observer = new ResizeObserver(render);
 
-onMounted(() => {
-  ctx = canvas.value?.getContext("2d") ?? null;
-  observer.observe(container.value!);
+watch([zoom, center], render);
 
+onMounted(() => {
+  observer.observe(canvas.value!);
   render();
 });
-onUnmounted(() => observer?.disconnect());
-
-const onMouseDown = (event: MouseEvent) => {
-  if (!canvas.value) {
-    return;
-  }
-
-  const coordinates = getCursorCoordinates(canvas.value, event, zoom);
-  console.log("Mouse down: " + coordinates);
-};
+onUnmounted(() => observer.disconnect());
 </script>
 
 <template>
-  <div ref="container" class="canvas">
-    <canvas ref="canvas" @mousedown="onMouseDown"></canvas>
+  <div class="canvas">
+    <canvas ref="canvas" v-on="viewport"></canvas>
   </div>
 </template>
 

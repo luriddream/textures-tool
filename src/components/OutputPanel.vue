@@ -24,15 +24,10 @@ const tabs = [
 ];
 
 const store = useStore();
-
-const onScroll = (event: WheelEvent) => {
-  const zoom = store.outputPanelZoom * Math.exp(-event.deltaY * 0.001);
-  store.outputPanelZoom = Math.max(0.1, Math.min(5, zoom));
-};
 </script>
 
 <template>
-  <Panel @wheel="onScroll">
+  <Panel>
     <template #header>
       <span>Output</span>
       <Tabs name="Select view">
@@ -55,6 +50,11 @@ const onScroll = (event: WheelEvent) => {
 
     <template #footer>
       <div>Zoom: {{ (store.outputPanelZoom * 100).toFixed(0) }}%</div>
+      <div>
+        Center:
+        {{ store.outputPanelCenter[0].toFixed(0) }},
+        {{ store.outputPanelCenter[1].toFixed(0) }}
+      </div>
     </template>
   </Panel>
 </template>

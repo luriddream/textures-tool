@@ -36,6 +36,8 @@
     color: var.$color-gray-dark;
     font-size: small;
     padding: 0 0.5rem;
+    display: flex;
+    gap: 0.5rem;
   }
 }
 </style>
