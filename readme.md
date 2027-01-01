@@ -1,5 +1,6 @@
 # 🌠 Lurid Dream's Textures Tool
 
+[![GitHub Release](https://img.shields.io/github/v/release/luriddream/textures-tool?style=flat)](https://github.com/luriddream/textures-tool/releases)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fluriddream%2Ftextures-tool.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fluriddream%2Ftextures-tool?ref=badge_shield)
 
 This tool is still under development!
