@@ -20,14 +20,19 @@ const store = useStore();
       </div>
       <div>
         <IconButton
+          icon="save"
+          title="Save project to file"
+          @click="exportProject"
+        />
+        <IconButton
           icon="load"
           title="Load project from file"
           @click="importProject"
         />
         <IconButton
-          icon="save"
-          title="Save project to file"
-          @click="exportProject"
+          icon="settings"
+          title="Preferences"
+          popovertarget="preferences"
         />
       </div>
     </div>

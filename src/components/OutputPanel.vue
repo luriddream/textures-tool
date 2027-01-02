@@ -40,7 +40,7 @@ const store = useStore();
       </Tabs>
     </template>
 
-    <Empty v-if="store.images.length <= 0">Add image first.</Empty>
+    <Empty v-if="store.images.length <= 0">Add images first.</Empty>
     <Empty v-else-if="store.rips.length <= 0">
       Add rip using <Key>+</Key> button on the left.
     </Empty>

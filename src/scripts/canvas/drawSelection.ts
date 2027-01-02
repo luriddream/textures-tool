@@ -1,7 +1,7 @@
 import { Coordinate } from "../../interfaces/Coordinate";
+import { usePreferencesStore } from "../../preferencesStore";
 
 const outlineColor = "rgba(59, 130, 246, 0.8)";
-const handleSize = 16;
 
 export const drawSelection = (
   ctx: CanvasRenderingContext2D,
@@ -30,6 +30,9 @@ const drawHandle = (
   ctx: CanvasRenderingContext2D,
   coordinates: Coordinate,
 ): void => {
+  const store = usePreferencesStore();
+  const handleSize = store.ripHandleSize;
+
   ctx.strokeRect(
     coordinates[0] - handleSize / 2,
     coordinates[1] - handleSize / 2,

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { SettingsTab } from "../enums/SettingsTab";
 import { useStore } from "../store";
+import Input from "./forms/Input.vue";
 import Panel from "./layout/Panel.vue";
-import Input from "./settings/Input.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
 
@@ -35,6 +35,7 @@ const tabs = [
       class="settings__body"
     >
       <Input
+        v-model="store.atlasPadding"
         name="atlasPadding"
         label="Padding"
         suffix="px"

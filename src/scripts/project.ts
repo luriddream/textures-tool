@@ -7,9 +7,9 @@ export const exportProject = (): void => {
   const store = useStore();
   const json = JSON.stringify({
     openWith,
-    formatVersion,
     toolVersion,
-    state: store.$state,
+    formatVersion,
+    project: store.$state,
   });
 
   const blob = new Blob([json], { type: fileType });
@@ -50,9 +50,9 @@ const processFile = (file: File): void => {
   reader.onload = (e: ProgressEvent<FileReader>): void => {
     try {
       const json = JSON.parse(e.target?.result as string);
-      store.$state = json.state;
+      store.$state = json.project;
     } catch {
-      window.alert("Wrong JSON format!");
+      window.alert("Incorect project file format!");
     }
   };
 

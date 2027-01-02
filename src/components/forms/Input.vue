@@ -6,6 +6,8 @@ defineProps<{
   min?: string;
   max?: string;
 }>();
+
+const model = defineModel<number>();
 </script>
 
 <template>
@@ -14,7 +16,14 @@ defineProps<{
       <label :for="name">{{ label }}</label>
     </div>
     <div>
-      <input type="number" class="input__input" :min="min" :max="max" />
+      <input
+        :id="name"
+        v-model="model"
+        type="number"
+        class="input__input"
+        :min="min"
+        :max="max"
+      />
       <small class="input__suffix" v-if="suffix">{{ suffix }}</small>
     </div>
   </div>

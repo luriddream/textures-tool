@@ -4,11 +4,12 @@ import { computed, ref } from "vue";
 import { OutputTab } from "./enums/OutputTab";
 import { SettingsTab } from "./enums/SettingsTab";
 import { createId } from "./helpers/createId";
+import { Coordinate } from "./interfaces/Coordinate";
 import type { Image } from "./interfaces/Image";
-import { Coordinate, type Rip } from "./interfaces/Rip";
+import { type Rip } from "./interfaces/Rip";
 
 export const useStore = defineStore(
-  "textures-tool",
+  "project",
   () => {
     const activeImageId = ref<number>();
     const activeRipId = ref<number>();
@@ -21,6 +22,8 @@ export const useStore = defineStore(
 
     const inputPanelZoom = ref<number>(1);
     const outputPanelZoom = ref<number>(1);
+
+    const atlasPadding = ref<number>(0);
 
     const images = ref<Image[]>([]);
     const rips = ref<Rip[]>([]);
@@ -114,6 +117,9 @@ export const useStore = defineStore(
       outputPanelCenter,
       inputPanelZoom,
       outputPanelZoom,
+
+      // Atlas settings
+      atlasPadding,
 
       // Images
       images,

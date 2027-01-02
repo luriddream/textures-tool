@@ -3,6 +3,7 @@ import Aside from "./components/Aside.vue";
 import InputPanel from "./components/InputPanel.vue";
 import Container from "./components/layout/Container.vue";
 import OutputPanel from "./components/OutputPanel.vue";
+import Preferences from "./components/Preferences.vue";
 import SettingsPanel from "./components/SettingsPanel.vue";
 import { installPinia } from "./pinia";
 import { fileDropped } from "./scripts/addImage";
@@ -25,5 +26,6 @@ installPinia();
       <SettingsPanel />
     </template>
   </Container>
+  <Preferences />
   <div id="temp-elements" style="display: none"></div>
 </template>
