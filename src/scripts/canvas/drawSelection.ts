@@ -1,4 +1,4 @@
-import { Coordinate } from "../../interfaces/Coordinate";
+import type { Coordinate } from "../../interfaces/Coordinate";
 import { usePreferencesStore } from "../../preferencesStore";
 
 const outlineColor = "rgba(59, 130, 246, 0.8)";

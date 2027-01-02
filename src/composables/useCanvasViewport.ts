@@ -1,6 +1,6 @@
 import type { Ref } from "vue";
 
-import { Coordinate } from "../interfaces/Coordinate";
+import type { Coordinate } from "../interfaces/Coordinate";
 
 export const useCanvasViewport = (
   center: Ref<Coordinate>,

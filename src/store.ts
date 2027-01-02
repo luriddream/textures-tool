@@ -4,9 +4,9 @@ import { computed, ref } from "vue";
 import { OutputTab } from "./enums/OutputTab";
 import { SettingsTab } from "./enums/SettingsTab";
 import { createId } from "./helpers/createId";
-import { Coordinate } from "./interfaces/Coordinate";
+import type { Coordinate } from "./interfaces/Coordinate";
 import type { Image } from "./interfaces/Image";
-import { type Rip } from "./interfaces/Rip";
+import type { Rip } from "./interfaces/Rip";
 
 export const useStore = defineStore(
   "project",
@@ -14,8 +14,8 @@ export const useStore = defineStore(
     const activeImageId = ref<number>();
     const activeRipId = ref<number>();
 
-    const activeOutputTab = ref<OutputTab>(OutputTab.Atlas);
-    const activeSettingsTab = ref<SettingsTab>(SettingsTab.Atlas);
+    const activeOutputTab = ref<OutputTab>(OutputTab.atlas);
+    const activeSettingsTab = ref<SettingsTab>(SettingsTab.atlas);
 
     const inputPanelCenter = ref<Coordinate>([0, 0]);
     const outputPanelCenter = ref<Coordinate>([0, 0]);

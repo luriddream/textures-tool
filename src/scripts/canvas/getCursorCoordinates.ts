@@ -1,4 +1,4 @@
-import { Coordinate } from "../../interfaces/Coordinate";
+import type { Coordinate } from "../../interfaces/Coordinate";
 
 export const getCursorCoordinates = (
   canvas: HTMLCanvasElement,

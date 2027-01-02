@@ -1,5 +1,5 @@
-import { Coordinate } from "../../interfaces/Coordinate";
-import { Viewport } from "../../interfaces/Viewport";
+import type { Coordinate } from "../../interfaces/Coordinate";
+import type { Viewport } from "../../interfaces/Viewport";
 
 const margin: number = 16;
 

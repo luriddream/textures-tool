@@ -5,7 +5,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "pre-commit": "bun fmt && bun lint --fix"
+    "pre-commit": "bun check && bun fmt && bun lint --fix"
   },
   "dependencies": {
     "pinia": "^4.1.1",

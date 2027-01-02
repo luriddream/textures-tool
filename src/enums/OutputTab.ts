@@ -1,5 +1,5 @@
 export enum OutputTab {
-  Atlas = "atlas",
-  One = "1x1",
-  Three = "3x3",
+  atlas = "atlas",
+  one = "1x1",
+  three = "3x3",
 }

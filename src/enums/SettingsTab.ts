@@ -1,3 +1,3 @@
 export enum SettingsTab {
-  Atlas = "atlas",
+  atlas = "atlas",
 }

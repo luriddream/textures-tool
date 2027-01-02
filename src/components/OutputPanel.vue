@@ -11,15 +11,15 @@ import TabsButton from "./ui/TabsButton.vue";
 const tabs = [
   {
     name: "Atlas",
-    id: OutputTab.Atlas,
+    id: OutputTab.atlas,
   },
   {
     name: "1x1",
-    id: OutputTab.One,
+    id: OutputTab.one,
   },
   {
     name: "3x3",
-    id: OutputTab.Three,
+    id: OutputTab.three,
   },
 ];
 
