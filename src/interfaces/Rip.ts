@@ -1,4 +1,4 @@
-export type Coordinate = [x: number, y: number];
+import { Coordinate } from "./Coordinate";
 
 export interface Rip {
   id: number;

@@ -5,7 +5,7 @@ import Canvas from "./Canvas.vue";
 
 const store = useStore();
 
-const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
+const draw = (ctx: CanvasRenderingContext2D) => {
   drawGridPattern(ctx);
 };
 </script>

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, watch } from "vue";
 
+import { calculateFitView } from "../../scripts/canvas/calculateFitView";
 import { drawGridPattern } from "../../scripts/canvas/drawGridPattern";
 import { drawSelection } from "../../scripts/canvas/drawSelection";
 import { useStore } from "../../store";
@@ -10,9 +11,38 @@ const store = useStore();
 const canvas = ref<InstanceType<typeof Canvas>>();
 const image = new Image();
 
-// Image loading
 image.onload = (): void => {
   canvas.value?.render();
+  fitView();
+};
+
+const fitView = (): void => {
+  const canvasElment = canvas.value?.canvas;
+  if (!canvasElment || image.naturalWidth <= 0 || image.naturalHeight <= 0) {
+    return;
+  }
+
+  const { center, zoom } = calculateFitView(
+    image.naturalWidth,
+    image.naturalHeight,
+    canvasElment.clientWidth,
+    canvasElment.clientHeight,
+  );
+
+  store.inputPanelCenter = center;
+  store.inputPanelZoom = zoom;
+};
+
+const draw = (ctx: CanvasRenderingContext2D) => {
+  drawGridPattern(ctx);
+
+  if (image.src !== "") {
+    ctx.drawImage(image, 0, 0);
+  }
+
+  if (store.activeRip) {
+    drawSelection(ctx, store.activeRip.coordinates);
+  }
 };
 
 watch(
@@ -23,23 +53,13 @@ watch(
   { immediate: true },
 );
 
-// Rendering
-const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
-  drawGridPattern(ctx);
-
-  if (image.src !== "") {
-    ctx.drawImage(image, 64, 64);
-  }
-
-  if (store.activeRip) {
-    drawSelection(ctx, store.activeRip.coordinates);
-  }
-};
-
 watch(
   () => store.activeRip,
   () => canvas.value?.render(),
+  { deep: true },
 );
+
+defineExpose({ fitView });
 </script>
 
 <template>

@@ -1,4 +1,4 @@
-/** Resize canvas to element size */
+/** Resize canvas to HTML element size */
 export const resizeCanvas = (
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,

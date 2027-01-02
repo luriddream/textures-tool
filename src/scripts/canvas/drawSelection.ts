@@ -1,4 +1,4 @@
-import { Coordinate } from "../../interfaces/Rip";
+import { Coordinate } from "../../interfaces/Coordinate";
 
 const outlineColor = "rgba(59, 130, 246, 0.8)";
 const handleSize = 16;

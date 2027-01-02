@@ -2,11 +2,11 @@
 import { onMounted, onUnmounted, ref, watch } from "vue";
 
 import { useCanvasViewport } from "../../composables/useCanvasViewport";
-import type { Coordinate } from "../../interfaces/Rip";
+import { Coordinate } from "../../interfaces/Coordinate";
 import { resizeCanvas } from "../../scripts/canvas/resizeCanvas";
 
 const { draw } = defineProps<{
-  draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
+  draw: (ctx: CanvasRenderingContext2D) => void;
 }>();
 
 const center = defineModel<Coordinate>("center", { default: () => [0, 0] });
@@ -25,10 +25,9 @@ const render = () => {
   ctx.scale(zoom.value, zoom.value);
   ctx.translate(-center.value[0], -center.value[1]);
 
-  draw(canvas.value, ctx);
+  draw(ctx);
 };
 
-defineExpose({ render });
 const observer = new ResizeObserver(render);
 
 watch([zoom, center], render);
@@ -38,6 +37,8 @@ onMounted(() => {
   render();
 });
 onUnmounted(() => observer.disconnect());
+
+defineExpose({ render, canvas });
 </script>
 
 <template>

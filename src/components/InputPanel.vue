@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref } from "vue";
+
 import { useStore } from "../store";
 import InputCanvas from "./canvas/InputCanvas.vue";
 import Panel from "./layout/Panel.vue";
@@ -7,13 +9,14 @@ import Empty from "./ui/Empty.vue";
 import Key from "./ui/Key.vue";
 
 const store = useStore();
+const inputCanvas = ref<InstanceType<typeof InputCanvas>>();
 </script>
 
 <template>
   <Panel>
     <template #header>
       <span>Input</span>
-      <Button>Fit View</Button>
+      <Button @click="inputCanvas?.fitView()">Fit View</Button>
     </template>
 
     <Empty v-if="store.images.length <= 0">
@@ -21,7 +24,7 @@ const store = useStore();
       anywhere.
     </Empty>
     <div v-else class="input__body">
-      <InputCanvas />
+      <InputCanvas ref="inputCanvas" />
     </div>
 
     <template #footer>
